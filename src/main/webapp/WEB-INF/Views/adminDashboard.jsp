@@ -180,7 +180,7 @@
                     </c:when>
                     <c:otherwise>
                         <tr>
-                            <td colspan="5" class="text-center text-muted">No Patients Found</td>
+                            <td colspan="5" class="text-center text-muted">No Patients Found !</td>
                         </tr>
                     </c:otherwise>
                 </c:choose>

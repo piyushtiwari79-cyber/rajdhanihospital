@@ -47,6 +47,9 @@
     <a href="${pageContext.request.contextPath}/departments">
         <i class="bi bi-hospital"></i> Departments
     </a>
+    <a href="${pageContext.request.contextPath}/admin/enquiries">
+        <i class="bi bi-inbox"></i> Website Enquiries
+    </a>
     <a href="${pageContext.request.contextPath}/logout">
         <i class="bi bi-box-arrow-right"></i> Logout
     </a>

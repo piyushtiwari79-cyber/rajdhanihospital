@@ -98,6 +98,19 @@
         }
 
         .site-nav .nav-link:hover{ color:var(--gold); }
+        .site-nav .dropdown-menu{ border:0; border-radius:14px; box-shadow:0 18px 40px rgba(0,0,0,.25); padding:8px; }
+        .site-nav .dropdown-item{ border-radius:10px; padding:9px 14px; }
+        .site-nav .dropdown-item:hover{ background:#efe6ff; color:var(--navy); }
+        .doc-card{ background:#fff; border:1px solid #e8ecf5; border-radius:22px; padding:30px; height:100%; transition:.35s; }
+        .doc-card:hover{ transform:translateY(-8px); box-shadow:0 22px 45px rgba(15,33,71,.15); }
+        .doc-card .avatar{ width:84px; height:84px; border-radius:50%; object-fit:cover; border:3px solid var(--gold); }
+        .doc-card .mono{ width:84px; height:84px; border-radius:50%; background:linear-gradient(135deg,#1b2f66,#4b2c9a); color:var(--gold-soft); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:32px; font-weight:800; border:3px solid var(--gold); }
+        .scheme-pill{ display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid #e8ecf5; border-radius:50px; padding:10px 18px; margin:6px; font-weight:600; font-size:14px; }
+        .scheme-pill i{ color:var(--ribbon); }
+        .post-mini{ background:#fff; border:1px solid #e8ecf5; border-radius:18px; padding:24px; height:100%; transition:.3s; }
+        .post-mini:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(15,33,71,.12); }
+        .post-mini .meta{ font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--ribbon); font-weight:600; }
+        .post-mini a{ color:var(--ink); text-decoration:none; }
 
         .btn-gold{
             background:linear-gradient(135deg,#f0d98a,#d4af37);
@@ -556,7 +569,7 @@
 
 <!-- ================= NAVBAR ================= -->
 
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top site-nav" id="mainNav">
+<nav class="navbar navbar-expand-xl navbar-dark fixed-top site-nav" id="mainNav">
 
     <div class="container">
 
@@ -594,54 +607,49 @@
                     <a class="nav-link" href="#journey">Care Journey</a>
                 </li>
 
-                <!-- PATIENTS / DOCTORS / DASHBOARD -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Our Doctors</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/dr-manoj-kumar-srivastava-cancer-surgeon-lucknow">Dr. Manoj Kumar Srivastava</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/dr-nishee-srivastava-radiation-oncologist-lucknow">Dr. Nishee Srivastava</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="${pageContext.request.contextPath}/centres-and-schemes">Centres &amp; Schemes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="${pageContext.request.contextPath}/blog">Health Articles</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">For Patients</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/request-callback">Request a Call Back</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/consultation-booking">Consultation Booking Form</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/testimonial-consent">Testimonial Consent Form</a></li>
+                    </ul>
+                </li>
+
+                <!-- DASHBOARD / LOGIN / LOGOUT (session attribute is loggedInUser, set by LoginController) -->
 
                 <c:choose>
 
-                    <c:when test="${not empty sessionScope.loggedInPatient}">
+                    <c:when test="${not empty sessionScope.loggedInUser}">
 
                         <li class="nav-item">
-                            <a class="nav-link" href="${pageContext.request.contextPath}/patients">Patients</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="${pageContext.request.contextPath}/doctors">Doctors</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="${pageContext.request.contextPath}/dashboard">Dashboard</a>
-                        </li>
-
-                    </c:when>
-
-                    <c:otherwise>
-
-                        <li class="nav-item">
-                            <button class="btn nav-link" onclick="showLoginAlert()">Patients</button>
-                        </li>
-
-                        <li class="nav-item">
-                            <button class="btn nav-link" onclick="showLoginAlert()">Doctors</button>
-                        </li>
-
-                        <li class="nav-item">
-                            <button class="btn nav-link" onclick="showLoginAlert()">Dashboard</button>
-                        </li>
-
-                    </c:otherwise>
-
-                </c:choose>
-
-                <!-- LOGIN / LOGOUT -->
-
-                <c:choose>
-
-                    <c:when test="${not empty sessionScope.loggedInPatient}">
-
-                        <li class="nav-item ms-lg-3">
-                            <span class="badge bg-light text-dark p-2">
-                                ${sessionScope.loggedInPatient.name}
-                            </span>
+                            <c:choose>
+                                <c:when test="${sessionScope.loggedInUser.role == 'ADMIN'}">
+                                    <a class="nav-link" href="${pageContext.request.contextPath}/admin/dashboard">Admin</a>
+                                </c:when>
+                                <c:when test="${sessionScope.loggedInUser.role == 'DOCTOR'}">
+                                    <a class="nav-link" href="${pageContext.request.contextPath}/doctors/dashboard">Dashboard</a>
+                                </c:when>
+                                <c:otherwise>
+                                    <a class="nav-link" href="${pageContext.request.contextPath}/patient/dashboard">Dashboard</a>
+                                </c:otherwise>
+                            </c:choose>
                         </li>
 
                         <li class="nav-item ms-lg-2">
@@ -720,7 +728,7 @@
 
                         <c:otherwise>
 
-                            <a href="${pageContext.request.contextPath}/register"
+                            <a href="${pageContext.request.contextPath}/consultation-booking"
                                class="btn btn-gold btn-lg">
                                 <i class="bi bi-calendar-check me-2"></i>Book Consultation
                             </a>
@@ -729,8 +737,8 @@
 
                     </c:choose>
 
-                    <a href="#managing-director" class="btn btn-ghost btn-lg">
-                        Meet Our Managing Director
+                    <a href="${pageContext.request.contextPath}/request-callback" class="btn btn-ghost btn-lg">
+                        Request a Call Back
                     </a>
 
                 </div>
@@ -861,8 +869,11 @@
                         questions will always be answered in plain, honest language.
                     </p>
 
-                    <a href="${pageContext.request.contextPath}/register" class="btn btn-gold mt-2">
+                    <a href="${pageContext.request.contextPath}/consultation-booking" class="btn btn-gold mt-2">
                         Book a Consultation <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                    <a href="${pageContext.request.contextPath}/dr-manoj-kumar-srivastava-cancer-surgeon-lucknow" class="btn btn-ghost mt-2 ms-2">
+                        Full profile
                     </a>
 
                 </div>
@@ -1040,6 +1051,128 @@
 
 </section>
 
+<!-- ================= OUR DOCTORS ================= -->
+
+<section class="block" id="doctors">
+
+    <div class="container">
+
+        <div class="text-center mb-5 reveal">
+            <div class="eyebrow">Our Doctors</div>
+            <h2 class="section-title">Surgery and radiotherapy, under one plan</h2>
+            <p class="section-sub">Two senior oncologists working together so you receive one coordinated treatment plan.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+            <div class="col-md-6 col-lg-5 reveal">
+                <div class="doc-card">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img class="avatar" src="${pageContext.request.contextPath}/resources/images/dr-manoj-srivastava.jpeg" alt="Dr. Manoj Kumar Srivastava">
+                        <div>
+                            <h4 class="mb-0 serif">Dr. Manoj Kumar Srivastava</h4>
+                            <small class="text-muted">MS, MCh (Surgical Oncology)</small>
+                        </div>
+                    </div>
+                    <p class="text-muted">Senior cancer surgeon with 20+ years in oncology. Ex-Assistant Professor, KGMU; trained at Tata Memorial Hospital and Rajiv Gandhi Cancer Institute.</p>
+                    <a class="btn btn-gold btn-sm" href="${pageContext.request.contextPath}/dr-manoj-kumar-srivastava-cancer-surgeon-lucknow">View profile</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-5 reveal">
+                <div class="doc-card">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="mono">NS</div>
+                        <div>
+                            <h4 class="mb-0 serif">Dr. Nishee Srivastava</h4>
+                            <small class="text-muted">MBBS, MD, DNB (Radiation Oncology)</small>
+                        </div>
+                    </div>
+                    <p class="text-muted">Senior radiation oncologist and team lead of the Cancer Clinic, Gomti Nagar. Precise radiotherapy with honest guidance and a warm, caring hand.</p>
+                    <a class="btn btn-gold btn-sm" href="${pageContext.request.contextPath}/dr-nishee-srivastava-radiation-oncologist-lucknow">View profile</a>
+                    <a class="btn btn-outline-dark btn-sm rounded-pill ms-1" href="${pageContext.request.contextPath}/dr-nishee-srivastava/professional-profile">Professional profile</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CENTRES & SCHEMES ================= -->
+
+<section class="block why" id="centres">
+
+    <div class="container">
+
+        <div class="text-center mb-4 reveal">
+            <div class="eyebrow">Centres &amp; Schemes</div>
+            <h2 class="section-title">Two centres in Lucknow. Cashless options for eligible patients.</h2>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-6 reveal">
+                <div class="spec-card">
+                    <div class="spec-icon"><i class="bi bi-geo-alt"></i></div>
+                    <h5>Cancer Clinic, Gomti Nagar</h5>
+                    <p>2/154, Viram Khand, Gomti Nagar, Lucknow &ndash; 226010<br><strong>OPD:</strong> 8&ndash;10 AM &amp; 8&ndash;10 PM</p>
+                </div>
+            </div>
+            <div class="col-md-6 reveal">
+                <div class="spec-card">
+                    <div class="spec-icon"><i class="bi bi-hospital"></i></div>
+                    <h5>Cancer Department, Rajdhani Hospital</h5>
+                    <p>Raebareli Road, Telibagh, Lucknow<br><strong>OPD:</strong> 11 AM &ndash; 5 PM &bull; 24&times;7 emergency support</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center reveal">
+            <span class="scheme-pill"><i class="bi bi-patch-check"></i> Ayushman Bharat (AB PM-JAY)</span>
+            <span class="scheme-pill"><i class="bi bi-patch-check"></i> Pt. Deen Dayal Upadhyaya Cashless Scheme</span>
+            <span class="scheme-pill"><i class="bi bi-patch-check"></i> CM Relief Fund estimates</span>
+            <span class="scheme-pill"><i class="bi bi-patch-check"></i> TPA / PSU / Corporate panels</span>
+            <p class="mt-3"><a href="${pageContext.request.contextPath}/centres-and-schemes" class="btn btn-outline-dark rounded-pill">Details in English &amp; हिन्दी</a>
+               <a href="tel:+918299560373" class="btn btn-gold ms-2"><i class="bi bi-telephone me-1"></i>+91 8299560373</a></p>
+            <small class="text-muted">Cashless benefits are subject to scheme eligibility, valid documentation and prior approval.</small>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= LATEST ARTICLES ================= -->
+
+<section class="block" id="articles">
+
+    <div class="container">
+
+        <div class="text-center mb-5 reveal">
+            <div class="eyebrow">Health Articles</div>
+            <h2 class="section-title">Cancer care, explained plainly</h2>
+        </div>
+
+        <div class="row g-4">
+            <c:forEach var="p" items="${latestPosts}">
+                <div class="col-md-4 reveal">
+                    <div class="post-mini">
+                        <div class="meta mb-2"><c:out value="${p.category}"/> &bull; ${p.readMinutes} min read</div>
+                        <h5><a href="${pageContext.request.contextPath}/blog/${p.slug}"><c:out value="${p.title}"/></a></h5>
+                        <p class="text-muted small mb-0"><c:out value="${p.summary}"/></p>
+                    </div>
+                </div>
+            </c:forEach>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="${pageContext.request.contextPath}/blog" class="btn btn-outline-dark rounded-pill">All 10 articles</a>
+        </div>
+
+    </div>
+
+</section>
+
 <!-- ================= DIGITAL PLATFORM ================= -->
 
 <section class="block platform">
@@ -1156,8 +1289,11 @@
 
         <p class="mb-4">Take the first step today &mdash; our team is here for you and your family.</p>
 
-        <a href="${pageContext.request.contextPath}/register" class="btn btn-gold btn-lg">
+        <a href="${pageContext.request.contextPath}/consultation-booking" class="btn btn-gold btn-lg">
             Book Your Consultation
+        </a>
+        <a href="${pageContext.request.contextPath}/request-callback" class="btn btn-ghost btn-lg ms-2">
+            Request a Call Back
         </a>
 
     </div>
@@ -1172,27 +1308,33 @@
 
         <div class="row g-4">
 
-            <div class="col-md-5">
+            <div class="col-md-7">
                 <h5 class="serif text-white">Rajdhani Super Speciality Hospital</h5>
                 <p class="gold mb-1">Oncology</p>
                 <p>Cancer care with compassion. Advanced care. Better outcomes.</p>
             </div>
 
-            <div class="col-md-3">
-                <h6>Quick Links</h6>
+            <div class="col-6 col-md-2">
+                <h6>Explore</h6>
                 <ul class="list-unstyled">
                     <li><a href="#managing-director">Managing Director</a></li>
                     <li><a href="#specialities">Specialities</a></li>
-                    <li><a href="#journey">Care Journey</a></li>
+                    <li><a href="${pageContext.request.contextPath}/dr-nishee-srivastava-radiation-oncologist-lucknow">Dr. Nishee Srivastava</a></li>
+                    <li><a href="${pageContext.request.contextPath}/centres-and-schemes">Centres &amp; Schemes</a></li>
+                    <li><a href="${pageContext.request.contextPath}/blog">Health Articles</a></li>
                 </ul>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-6 col-md-3">
                 <h6>Patients</h6>
                 <ul class="list-unstyled">
+                    <li><a href="${pageContext.request.contextPath}/request-callback">Request a Call Back</a></li>
+                    <li><a href="${pageContext.request.contextPath}/consultation-booking">Consultation Booking</a></li>
+                    <li><a href="${pageContext.request.contextPath}/testimonial-consent">Testimonial Consent</a></li>
                     <li><a href="${pageContext.request.contextPath}/login">Login</a></li>
                     <li><a href="${pageContext.request.contextPath}/register">Register</a></li>
                 </ul>
+                <p class="small mb-0"><i class="bi bi-telephone me-1"></i><a href="tel:+918299560373">+91 8299560373</a></p>
             </div>
 
         </div>

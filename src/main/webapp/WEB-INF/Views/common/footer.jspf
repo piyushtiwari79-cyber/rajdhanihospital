@@ -1,0 +1,54 @@
+<footer class="site-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h5 class="serif text-white">Rajdhani Super Speciality Hospital</h5>
+                <p class="gold mb-1">Oncology</p>
+                <p>Cancer care with compassion. Advanced care. Better outcomes.</p>
+                <p class="mb-1"><i class="bi bi-telephone me-2"></i><a href="tel:+${clinicPhoneRaw}">${clinicPhone}</a></p>
+                <p class="mb-0 small">Appointment &amp; scheme assistance desk</p>
+            </div>
+            <div class="col-6 col-md-2">
+                <h6>Our Doctors</h6>
+                <ul class="list-unstyled">
+                    <li><a href="${ctx}/dr-manoj-kumar-srivastava-cancer-surgeon-lucknow">Dr. Manoj Kumar Srivastava</a></li>
+                    <li><a href="${ctx}/dr-nishee-srivastava-radiation-oncologist-lucknow">Dr. Nishee Srivastava</a></li>
+                    <li><a href="${ctx}/dr-nishee-srivastava/professional-profile">Professional Profile</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-3">
+                <h6>For Patients</h6>
+                <ul class="list-unstyled">
+                    <li><a href="${ctx}/request-callback">Request a Call Back</a></li>
+                    <li><a href="${ctx}/consultation-booking">Consultation Booking</a></li>
+                    <li><a href="${ctx}/testimonial-consent">Testimonial Consent</a></li>
+                    <li><a href="${ctx}/centres-and-schemes">Centres, OPD &amp; Schemes</a></li>
+                    <li><a href="${ctx}/blog">Health Articles</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6>Centres</h6>
+                <p class="small mb-2"><strong class="text-white">Cancer Clinic</strong><br>2/154, Viram Khand, Gomti Nagar, Lucknow &ndash; 226010</p>
+                <p class="small mb-0"><strong class="text-white">Rajdhani Hospital</strong><br>Raebareli Road, Telibagh, Lucknow</p>
+            </div>
+        </div>
+        <hr style="border-color:rgba(255,255,255,.1);">
+        <div class="small text-center">
+            <p class="mb-2">Information on this website is for general awareness and does not replace a medical consultation. Cashless benefits are subject to scheme eligibility, valid documentation and prior approval from the respective authority / TPA. Issued in public interest in line with National Medical Commission (NMC) ethical guidelines.</p>
+            &copy; 2026 Rajdhani Super Speciality Hospital - Oncology. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<div class="fab-call">
+    <a class="call" href="tel:+${clinicPhoneRaw}" aria-label="Call the clinic"><i class="bi bi-telephone-fill"></i></a>
+    <a class="wa" href="https://wa.me/${clinicPhoneRaw}" aria-label="WhatsApp the clinic"><i class="bi bi-whatsapp"></i></a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } });
+    }, {threshold: 0.1});
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+</script>

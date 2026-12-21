@@ -73,7 +73,7 @@ public class MyConfig  implements WebMvcConfigurer {
 
         ds.setUsername("postgres");
 
-        ds.setPassword("1234567890");
+        ds.setPassword("Aman@4321");
 
         return ds;
     }

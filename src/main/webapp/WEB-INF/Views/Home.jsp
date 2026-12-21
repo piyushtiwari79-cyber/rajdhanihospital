@@ -9,7 +9,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-          content="Rajdhani Super Speciality Hospital - Oncology. Cancer care with compassion, led by Dr. Manoj Srivastava.">
+          content="Rajdhani Super Speciality Hospital, Lucknow. Comprehensive oncology services and patient-focused cancer care.">
 
     <title>Rajdhani Super Speciality Hospital - Oncology</title>
 
@@ -98,6 +98,19 @@
         }
 
         .site-nav .nav-link:hover{ color:var(--gold); }
+        .site-nav .dropdown-menu{ border:0; border-radius:14px; box-shadow:0 18px 40px rgba(0,0,0,.25); padding:8px; }
+        .site-nav .dropdown-item{ border-radius:10px; padding:9px 14px; }
+        .site-nav .dropdown-item:hover{ background:#efe6ff; color:var(--navy); }
+        .doc-card{ background:#fff; border:1px solid #e8ecf5; border-radius:22px; padding:30px; height:100%; transition:.35s; }
+        .doc-card:hover{ transform:translateY(-8px); box-shadow:0 22px 45px rgba(15,33,71,.15); }
+        .doc-card .avatar{ width:84px; height:84px; border-radius:50%; object-fit:cover; border:3px solid var(--gold); }
+        .doc-card .mono{ width:84px; height:84px; border-radius:50%; background:linear-gradient(135deg,#1b2f66,#4b2c9a); color:var(--gold-soft); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:32px; font-weight:800; border:3px solid var(--gold); }
+        .scheme-pill{ display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid #e8ecf5; border-radius:50px; padding:10px 18px; margin:6px; font-weight:600; font-size:14px; }
+        .scheme-pill i{ color:var(--ribbon); }
+        .post-mini{ background:#fff; border:1px solid #e8ecf5; border-radius:18px; padding:24px; height:100%; transition:.3s; }
+        .post-mini:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(15,33,71,.12); }
+        .post-mini .meta{ font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--ribbon); font-weight:600; }
+        .post-mini a{ color:var(--ink); text-decoration:none; }
 
         .btn-gold{
             background:linear-gradient(135deg,#f0d98a,#d4af37);
@@ -548,6 +561,27 @@
             .journey::before{ display:none; }
         }
 
+
+        .care-visual-card{
+            min-height:430px;
+            border:1px solid rgba(240,217,138,.35);
+            border-radius:28px;
+            background:linear-gradient(145deg,rgba(24,49,91,.98),rgba(10,21,48,.98));
+            box-shadow:0 24px 60px rgba(0,0,0,.22);
+        }
+        .care-visual-icon{
+            width:112px;height:112px;border-radius:50%;
+            display:flex;align-items:center;justify-content:center;
+            color:#f0d98a;font-size:3.4rem;
+            background:rgba(212,175,55,.12);
+            border:1px solid rgba(240,217,138,.45);
+        }
+        .care-chip{
+            display:inline-block;padding:9px 13px;border-radius:30px;
+            color:#fff;background:rgba(255,255,255,.09);
+            border:1px solid rgba(255,255,255,.18);font-size:.85rem;
+        }
+
     </style>
 
 </head>
@@ -556,7 +590,7 @@
 
 <!-- ================= NAVBAR ================= -->
 
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top site-nav" id="mainNav">
+<nav class="navbar navbar-expand-xl navbar-dark fixed-top site-nav" id="mainNav">
 
     <div class="container">
 
@@ -583,10 +617,6 @@
             <ul class="navbar-nav ms-auto align-items-lg-center">
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#managing-director">Managing Director</a>
-                </li>
-
-                <li class="nav-item">
                     <a class="nav-link" href="#specialities">Specialities</a>
                 </li>
 
@@ -594,54 +624,57 @@
                     <a class="nav-link" href="#journey">Care Journey</a>
                 </li>
 
-                <!-- PATIENTS / DOCTORS / DASHBOARD -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Our Doctors</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="${pageContext.request.contextPath}/dr-manoj-kumar-srivastava-cancer-surgeon-lucknow">
+                                Dr. Manoj Kumar Srivastava
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="${pageContext.request.contextPath}/dr-nishee-srivastava-radiation-oncologist-lucknow">
+                                Dr. Nishee Srivastava
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="${pageContext.request.contextPath}/centres-and-schemes">Centres &amp; Schemes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="${pageContext.request.contextPath}/blog">Health Articles</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">For Patients</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/request-callback">Request a Call Back</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/consultation-booking">Consultation Booking Form</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/testimonial-consent">Testimonial Consent Form</a></li>
+                    </ul>
+                </li>
+
+                <!-- DASHBOARD / LOGIN / LOGOUT (session attribute is loggedInUser, set by LoginController) -->
 
                 <c:choose>
 
-                    <c:when test="${not empty sessionScope.loggedInPatient}">
+                    <c:when test="${not empty sessionScope.loggedInUser}">
 
                         <li class="nav-item">
-                            <a class="nav-link" href="${pageContext.request.contextPath}/patients">Patients</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="${pageContext.request.contextPath}/doctors">Doctors</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="${pageContext.request.contextPath}/dashboard">Dashboard</a>
-                        </li>
-
-                    </c:when>
-
-                    <c:otherwise>
-
-                        <li class="nav-item">
-                            <button class="btn nav-link" onclick="showLoginAlert()">Patients</button>
-                        </li>
-
-                        <li class="nav-item">
-                            <button class="btn nav-link" onclick="showLoginAlert()">Doctors</button>
-                        </li>
-
-                        <li class="nav-item">
-                            <button class="btn nav-link" onclick="showLoginAlert()">Dashboard</button>
-                        </li>
-
-                    </c:otherwise>
-
-                </c:choose>
-
-                <!-- LOGIN / LOGOUT -->
-
-                <c:choose>
-
-                    <c:when test="${not empty sessionScope.loggedInPatient}">
-
-                        <li class="nav-item ms-lg-3">
-                            <span class="badge bg-light text-dark p-2">
-                                ${sessionScope.loggedInPatient.name}
-                            </span>
+                            <c:choose>
+                                <c:when test="${sessionScope.loggedInUser.role == 'ADMIN'}">
+                                    <a class="nav-link" href="${pageContext.request.contextPath}/admin/dashboard">Admin</a>
+                                </c:when>
+                                <c:when test="${sessionScope.loggedInUser.role == 'DOCTOR'}">
+                                    <a class="nav-link" href="${pageContext.request.contextPath}/doctors/dashboard">Dashboard</a>
+                                </c:when>
+                                <c:otherwise>
+                                    <a class="nav-link" href="${pageContext.request.contextPath}/patient/dashboard">Dashboard</a>
+                                </c:otherwise>
+                            </c:choose>
                         </li>
 
                         <li class="nav-item ms-lg-2">
@@ -700,9 +733,9 @@
                 </p>
 
                 <p class="lead fs-5">
-                    A dedicated cancer centre led by <strong>Dr. Manoj Srivastava</strong>,
-                    Managing Director and Senior Oncology Surgeon, bringing
-                    Tata Memorial, RGCI and KGMU-trained expertise to every patient.
+                    Comprehensive cancer care with coordinated medical, surgical and radiation oncology services.
+                    Our team supports patients and families with clear guidance, thoughtful treatment planning
+                    and care focused on dignity, comfort and quality of life.
                 </p>
 
                 <div class="mt-4 d-flex flex-wrap gap-3">
@@ -720,7 +753,7 @@
 
                         <c:otherwise>
 
-                            <a href="${pageContext.request.contextPath}/register"
+                            <a href="${pageContext.request.contextPath}/consultation-booking"
                                class="btn btn-gold btn-lg">
                                 <i class="bi bi-calendar-check me-2"></i>Book Consultation
                             </a>
@@ -729,8 +762,8 @@
 
                     </c:choose>
 
-                    <a href="#managing-director" class="btn btn-ghost btn-lg">
-                        Meet Our Managing Director
+                    <a href="${pageContext.request.contextPath}/request-callback" class="btn btn-ghost btn-lg">
+                        Request a Call Back
                     </a>
 
                 </div>
@@ -738,18 +771,18 @@
                 <div class="hero-stats">
 
                     <div>
-                        <h3><span class="counter" data-target="6">0</span></h3>
-                        <span>Cancer Specialities</span>
+                        <h3><i class="bi bi-hospital"></i></h3>
+                        <span>Integrated Cancer Care</span>
                     </div>
 
                     <div>
-                        <h3><span class="counter" data-target="3">0</span></h3>
-                        <span>Premier Institutes</span>
+                        <h3><i class="bi bi-people"></i></h3>
+                        <span>Patient &amp; Family Support</span>
                     </div>
 
                     <div>
-                        <h3>MCh</h3>
-                        <span>Surgical Oncology</span>
+                        <h3><i class="bi bi-heart-pulse"></i></h3>
+                        <span>Personalised Care</span>
                     </div>
 
                 </div>
@@ -757,24 +790,19 @@
             </div>
 
             <div class="col-lg-5">
-
-                <div class="photo-wrap">
-
-                    <div class="float-badge b1">
-                        <i class="bi bi-patch-check-fill"></i>
-                        MCh Surgical Oncology
+                <div class="care-visual-card h-100 d-flex flex-column justify-content-center text-center p-4 p-lg-5">
+                    <div class="care-visual-icon mx-auto mb-4">
+                        <i class="bi bi-hospital"></i>
                     </div>
-
-                    <img src="${pageContext.request.contextPath}/resources/images/dr-manoj-srivastava.jpeg"
-                         alt="Dr. Manoj Srivastava - Managing Director">
-
-                    <div class="float-badge b2">
-                        <i class="bi bi-shield-check"></i>
-                        Advanced Technology
+                    <span class="text-uppercase fw-bold small mb-2" style="letter-spacing:3px;color:#f0d98a;">Rajdhani Hospital</span>
+                    <h2 class="text-white mb-3">Care that brings every step together</h2>
+                    <p class="mb-4" style="color:#d3dcf0;">From diagnosis and treatment planning to supportive care, find guidance for the journey ahead.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <span class="care-chip"><i class="bi bi-search me-1"></i>Diagnosis</span>
+                        <span class="care-chip"><i class="bi bi-capsule me-1"></i>Treatment</span>
+                        <span class="care-chip"><i class="bi bi-heart me-1"></i>Support</span>
                     </div>
-
                 </div>
-
             </div>
 
         </div>
@@ -783,97 +811,15 @@
 
 </section>
 
-<!-- ================= TRUST STRIP ================= -->
+<!-- ================= CARE PROMISE ================= -->
 
 <div class="trust">
-
     <div class="container">
-
-        <span><i class="bi bi-award"></i>Tata Memorial Hospital, Mumbai</span>
-        <span><i class="bi bi-award"></i>Rajiv Gandhi Cancer Institute, New Delhi</span>
-        <span><i class="bi bi-award"></i>KGMU, Lucknow</span>
-
+        <span><i class="bi bi-clipboard2-pulse"></i>Coordinated Cancer Care</span>
+        <span><i class="bi bi-chat-heart"></i>Clear Patient Guidance</span>
+        <span><i class="bi bi-shield-check"></i>Respectful, Patient-First Support</span>
     </div>
-
 </div>
-
-<!-- ================= MANAGING DIRECTOR ================= -->
-
-<section class="block" id="managing-director">
-
-    <div class="container">
-
-        <div class="text-center mb-5 reveal">
-
-            <div class="eyebrow">Leadership</div>
-
-            <h2 class="section-title">A Steady Hand. A Doctor Who Listens.</h2>
-
-            <p class="section-sub">
-                Meet the surgeon and Managing Director guiding every
-                patient and family through their cancer journey.
-            </p>
-
-        </div>
-
-        <div class="md-card-big reveal">
-
-            <div class="row align-items-center g-5">
-
-                <div class="col-lg-4">
-
-                    <img src="${pageContext.request.contextPath}/resources/images/dr-manoj-srivastava.jpeg"
-                         alt="Dr. Manoj Srivastava"
-                         class="md-photo">
-
-                </div>
-
-                <div class="col-lg-8">
-
-                    <div class="gold fw-bold" style="letter-spacing:3px;">MANAGING DIRECTOR</div>
-
-                    <h2 class="display-5 fw-bold mb-1">Dr. Manoj Srivastava</h2>
-
-                    <p class="gold mb-2">Managing Director &amp; Senior Oncology Surgeon</p>
-
-                    <div class="mb-3">
-                        <span class="chip">MBBS</span>
-                        <span class="chip">MS (General Surgery)</span>
-                        <span class="chip">MCh (Surgical Oncology)</span>
-                        <span class="chip">Former Asst. Professor, KGMU</span>
-                    </div>
-
-                    <p style="color:#d3dcf0;">
-                        Dr. Manoj Srivastava is a distinguished Senior Surgical Oncologist whose career
-                        brings together rigorous academic leadership and vast frontline surgical
-                        experience at <strong>Tata Memorial Hospital (Mumbai)</strong>,
-                        <strong>Rajiv Gandhi Cancer Institute &amp; Research Centre (New Delhi)</strong>
-                        and <strong>King George's Medical University (Lucknow)</strong>.
-                        He has guided thousands of patients and families through complex cancer
-                        diagnoses with clarity, surgical precision and deep empathy &mdash; focusing not
-                        merely on removing disease, but on preserving dignity, organ function and
-                        quality of life long after recovery.
-                    </p>
-
-                    <p class="md-quote">
-                        Behind every scan, biopsy report and surgical plan is a human being with loved
-                        ones waiting outside the consultation room. You will never be rushed, and your
-                        questions will always be answered in plain, honest language.
-                    </p>
-
-                    <a href="${pageContext.request.contextPath}/register" class="btn btn-gold mt-2">
-                        Book a Consultation <i class="bi bi-arrow-right ms-1"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
 
 <!-- ================= SPECIALITIES ================= -->
 
@@ -1040,6 +986,79 @@
 
 </section>
 
+<!-- ================= CENTRES & SCHEMES ================= -->
+
+<section class="block why" id="centres">
+
+    <div class="container">
+
+        <div class="text-center mb-4 reveal">
+            <div class="eyebrow">Centres &amp; Schemes</div>
+            <h2 class="section-title">Two centres in Lucknow. Cashless options for eligible patients.</h2>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-6 reveal">
+                <div class="spec-card">
+                    <div class="spec-icon"><i class="bi bi-geo-alt"></i></div>
+                    <h5>Cancer Clinic, Gomti Nagar</h5>
+                    <p>2/154, Viram Khand, Gomti Nagar, Lucknow &ndash; 226010<br><strong>OPD:</strong> 8&ndash;10 AM &amp; 8&ndash;10 PM</p>
+                </div>
+            </div>
+            <div class="col-md-6 reveal">
+                <div class="spec-card">
+                    <div class="spec-icon"><i class="bi bi-hospital"></i></div>
+                    <h5>Cancer Department, Rajdhani Hospital</h5>
+                    <p>Raebareli Road, Telibagh, Lucknow<br><strong>OPD:</strong> 11 AM &ndash; 5 PM &bull; 24&times;7 emergency support</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center reveal">
+            <span class="scheme-pill"><i class="bi bi-patch-check"></i> Ayushman Bharat (AB PM-JAY)</span>
+            <span class="scheme-pill"><i class="bi bi-patch-check"></i> Pt. Deen Dayal Upadhyaya Cashless Scheme</span>
+            <span class="scheme-pill"><i class="bi bi-patch-check"></i> CM Relief Fund estimates</span>
+            <span class="scheme-pill"><i class="bi bi-patch-check"></i> TPA / PSU / Corporate panels</span>
+            <p class="mt-3"><a href="${pageContext.request.contextPath}/centres-and-schemes" class="btn btn-outline-dark rounded-pill">Details in English &amp; हिन्दी</a>
+               <a href="tel:+918299560373" class="btn btn-gold ms-2"><i class="bi bi-telephone me-1"></i>+91 8299560373</a></p>
+            <small class="text-muted">Cashless benefits are subject to scheme eligibility, valid documentation and prior approval.</small>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= LATEST ARTICLES ================= -->
+
+<section class="block" id="articles">
+
+    <div class="container">
+
+        <div class="text-center mb-5 reveal">
+            <div class="eyebrow">Health Articles</div>
+            <h2 class="section-title">Cancer care, explained plainly</h2>
+        </div>
+
+        <div class="row g-4">
+            <c:forEach var="p" items="${latestPosts}">
+                <div class="col-md-4 reveal">
+                    <div class="post-mini">
+                        <div class="meta mb-2"><c:out value="${p.category}"/> &bull; ${p.readMinutes} min read</div>
+                        <h5><a href="${pageContext.request.contextPath}/blog/${p.slug}"><c:out value="${p.title}"/></a></h5>
+                        <p class="text-muted small mb-0"><c:out value="${p.summary}"/></p>
+                    </div>
+                </div>
+            </c:forEach>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="${pageContext.request.contextPath}/blog" class="btn btn-outline-dark rounded-pill">All 10 articles</a>
+        </div>
+
+    </div>
+
+</section>
+
 <!-- ================= DIGITAL PLATFORM ================= -->
 
 <section class="block platform">
@@ -1156,8 +1175,11 @@
 
         <p class="mb-4">Take the first step today &mdash; our team is here for you and your family.</p>
 
-        <a href="${pageContext.request.contextPath}/register" class="btn btn-gold btn-lg">
+        <a href="${pageContext.request.contextPath}/consultation-booking" class="btn btn-gold btn-lg">
             Book Your Consultation
+        </a>
+        <a href="${pageContext.request.contextPath}/request-callback" class="btn btn-ghost btn-lg ms-2">
+            Request a Call Back
         </a>
 
     </div>
@@ -1172,27 +1194,32 @@
 
         <div class="row g-4">
 
-            <div class="col-md-5">
+            <div class="col-md-7">
                 <h5 class="serif text-white">Rajdhani Super Speciality Hospital</h5>
                 <p class="gold mb-1">Oncology</p>
                 <p>Cancer care with compassion. Advanced care. Better outcomes.</p>
             </div>
 
-            <div class="col-md-3">
-                <h6>Quick Links</h6>
+            <div class="col-6 col-md-2">
+                <h6>Explore</h6>
                 <ul class="list-unstyled">
-                    <li><a href="#managing-director">Managing Director</a></li>
                     <li><a href="#specialities">Specialities</a></li>
                     <li><a href="#journey">Care Journey</a></li>
+                    <li><a href="${pageContext.request.contextPath}/centres-and-schemes">Centres &amp; Schemes</a></li>
+                    <li><a href="${pageContext.request.contextPath}/blog">Health Articles</a></li>
                 </ul>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-6 col-md-3">
                 <h6>Patients</h6>
                 <ul class="list-unstyled">
+                    <li><a href="${pageContext.request.contextPath}/request-callback">Request a Call Back</a></li>
+                    <li><a href="${pageContext.request.contextPath}/consultation-booking">Consultation Booking</a></li>
+                    <li><a href="${pageContext.request.contextPath}/testimonial-consent">Testimonial Consent</a></li>
                     <li><a href="${pageContext.request.contextPath}/login">Login</a></li>
                     <li><a href="${pageContext.request.contextPath}/register">Register</a></li>
                 </ul>
+                <p class="small mb-0"><i class="bi bi-telephone me-1"></i><a href="tel:+918299560373">+91 8299560373</a></p>
             </div>
 
         </div>

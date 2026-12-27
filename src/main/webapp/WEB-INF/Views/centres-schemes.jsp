@@ -23,6 +23,71 @@
   </div>
 </header>
 
+<!-- ============ CORPORATE FILM GALLERY ============ -->
+<section class="block hospital-films" aria-labelledby="hospitalFilmsTitle">
+  <div class="container">
+    <div class="films-heading text-center">
+      <span class="films-kicker"><i class="bi bi-play-circle-fill me-2"></i>THE RAJDHANI EXPERIENCE</span>
+      <h2 class="section-title" id="hospitalFilmsTitle">A closer look at <span>Rajdhani Hospital</span></h2>
+      <p class="section-sub mx-auto">Explore our corporate films and get to know the hospital, its environment and the care experience.</p>
+    </div>
+
+    <div class="row g-4 films-grid">
+      <div class="col-lg-4 col-md-6">
+        <article class="film-card h-100">
+          <div class="film-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/wChU2svZh1M"
+                    title="Rajdhani Hospital corporate film 1"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+          </div>
+          <div class="film-caption">
+            <span class="film-index">01 <span> / FILM</span></span>
+            <h3>Corporate Film</h3>
+            <p>Discover the Rajdhani Hospital story.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <article class="film-card h-100">
+          <div class="film-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/TwXtX8UW7Kc"
+                    title="Rajdhani Hospital corporate film 2"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+          </div>
+          <div class="film-caption">
+            <span class="film-index">02 <span> / FILM</span></span>
+            <h3>Inside Rajdhani</h3>
+            <p>A closer look at our hospital.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <article class="film-card h-100">
+          <div class="film-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/GPe4xDCl280"
+                    title="Rajdhani Hospital corporate film 3"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+          </div>
+          <div class="film-caption">
+            <span class="film-index">03 <span> / FILM</span></span>
+            <h3>Care at Rajdhani</h3>
+            <p>Get to know our care experience.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ ENGLISH ============ -->
 <div id="langEn">
 <section class="block">

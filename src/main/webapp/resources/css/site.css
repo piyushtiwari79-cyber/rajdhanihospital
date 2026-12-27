@@ -169,3 +169,29 @@ footer.site-footer a:hover{color:var(--gold)}
 .access-card{position:relative;overflow:hidden;padding:42px;border-radius:24px;background:linear-gradient(135deg,#102650,#4b2c82);color:#fff}.access-card h3{font-family:'Playfair Display',serif;font-size:2.1rem;margin:16px 0}.access-card p{max-width:420px;color:#e0e6f2;line-height:1.8}.access-card-label{font-size:.72rem;letter-spacing:2px;color:#f0d98a;font-weight:700}.access-card-mark{position:absolute;right:22px;bottom:8px;font-size:120px;color:rgba(255,255,255,.07)}.access-card .btn{position:relative;z-index:1}
 .home-cta{padding:78px 0;color:#fff;text-align:center;background:linear-gradient(125deg,#07142d,#173764)}.home-cta h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.3rem);margin:18px 0}.home-cta p{max-width:720px;margin:0 auto 28px;color:#d5deed;line-height:1.8}.about-hero{background:linear-gradient(125deg,rgba(7,20,45,.96),rgba(23,55,100,.94)),radial-gradient(circle at 80% 20%,#4b2c82,transparent 40%)}.about-copy{font-size:1.04rem;line-height:1.9;color:#45516b}.about-promise{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:16px;background:#f4f1fa;color:#243454;line-height:1.7}.about-promise i{color:#6845a8;font-size:24px;flex:0 0 auto}.support-panel{padding:32px;border:1px solid #e6eaf2;border-radius:20px;background:#fff}.support-panel h5{font-weight:700;margin-bottom:16px}.reason-card{height:100%;padding:22px;border-radius:18px;background:#fff;border:1px solid #e8ecf5}.reason-card span{display:block;color:#8b6dbd;font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:12px}.reason-card h5{font-size:1rem;font-weight:700}.reason-card p{font-size:.9rem;color:#6b7590;margin:0;line-height:1.7}.social-links{display:flex;gap:10px;margin-top:14px}.social-links a{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;color:#fff;font-size:16px;transition:.2s}.social-links a:hover{background:#d4af37;color:#07142d;border-color:#d4af37}
 @media(max-width:767px){.home-hero{padding:125px 0 70px}.home-hero-panel{padding:28px}.access-card{padding:30px}.home-cta{padding:58px 0}}
+
+
+/* Corporate film gallery */
+.hospital-films{
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 12% 8%,rgba(123,75,214,.08),transparent 38%),
+             radial-gradient(ellipse at 90% 90%,rgba(212,175,55,.10),transparent 35%),#fbfcff;
+}
+.films-heading{max-width:760px;margin:0 auto 38px}
+.films-kicker{display:inline-flex;align-items:center;color:var(--ribbon);font-size:.75rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
+.films-heading .section-title{margin:8px 0 10px}
+.films-heading .section-title span{color:var(--ribbon)}
+.films-heading .section-sub{margin-bottom:0}
+.films-grid{align-items:stretch}
+.film-card{background:#fff;border:1px solid rgba(15,33,71,.09);border-radius:20px;overflow:hidden;box-shadow:0 12px 34px rgba(15,33,71,.08);transition:transform .3s ease,box-shadow .3s ease}
+.film-card:hover{transform:translateY(-7px);box-shadow:0 22px 48px rgba(15,33,71,.15)}
+.film-frame{position:relative;width:100%;aspect-ratio:16/9;background:#080f22;overflow:hidden}
+.film-frame::after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(255,255,255,.08)}
+.film-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film-caption{position:relative;padding:21px 22px 23px}
+.film-index{display:inline-block;color:var(--ribbon);font-size:.72rem;font-weight:800;letter-spacing:1.8px;margin-bottom:8px}
+.film-index span{color:#9aa3b8;font-weight:600}
+.film-caption h3{color:var(--navy);font-family:'Inter',sans-serif;font-size:1.08rem;font-weight:750;margin:0 0 6px}
+.film-caption p{color:var(--muted);font-size:.9rem;margin:0}
+@media(max-width:767.98px){.hospital-films{padding:58px 0}.films-heading{margin-bottom:28px}.film-caption{padding:18px}}
+@media(prefers-reduced-motion:reduce){.film-card{transition:none}.film-card:hover{transform:none}}
